@@ -5,7 +5,8 @@
   var SRC = (document.currentScript && document.currentScript.src) || '';
   var BASE = SRC.replace(/section\.js[^\/]*$/, '') + 'assets/';
 
-  var EVENTS = [
+  // a site variant may add tabs in front (window.SITE, see site-config.js); the main site adds none
+  var EVENTS = ((window.SITE && window.SITE.extraWardrobe) || []).concat([
     { id:'bhaat', tab:'Bhaat', h:'Bhaat', sub:'A Royal Rajasthani Affair',
       lines:['Think vibrant Rajasthani hues, mirror work','and all things traditionally festive.'],
       pal:['pink','gold','orange','magenta','teal'],
@@ -22,19 +23,21 @@
       lines:['Celebrate in timeless elegance.','Think ivory, soft pastels and traditional finery.'],
       pal:['ivory','gold','blush','sage','powder blue'],
       alt:'Wedding outfits, two couples on the beach: a woman in a gold sequinned saree beside a man in a pale mint embroidered jacket with white trousers; a woman in an ivory beaded gown with an emerald necklace beside a man in a cream embroidered bandhgala.' }
-  ];
+  ]);
 
   function words(s){ return String(s).split(' ').map(function(w){ return '<wd-w>' + esc(w) + '</wd-w>'; }).join(' '); }
   function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
 
   function mount(el){
     el.classList.add('wd-sec');
+    var many = EVENTS.length > 4;
     var tabs = EVENTS.map(function(e, i){
-      return '<button type="button" role="tab" class="wd-tab" id="wd-tab-' + e.id + '" aria-controls="wd-panel-' + e.id + '"' +
+      var lab = String(e.tab).split('\n');     /* a two-line tab name is written with a newline */
+      return '<button type="button" role="tab" class="wd-tab' + (lab.length > 1 ? ' wd-two' : '') + '" id="wd-tab-' + e.id + '" aria-controls="wd-panel-' + e.id + '"' +
         ' aria-selected="' + (i === 0) + '" tabindex="' + (i === 0 ? 0 : -1) + '" data-i="' + i + '">' +
         '<span class="wd-shell"><span class="wd-on"></span>' +
         '<img class="wd-ic" src="' + BASE + 'ic_' + e.id + '.webp" alt="" width="60" height="56" decoding="async" loading="lazy" draggable="false">' +
-        '<span class="wd-lab">' + esc(e.tab) + '</span></span><span class="wd-arc" aria-hidden="true"></span></button>';
+        '<span class="wd-lab">' + lab.map(esc).join('<br>') + '</span></span><span class="wd-arc" aria-hidden="true"></span></button>';
     }).join('');
     var panels = EVENTS.map(function(e, i){
       var on = i === 0;
@@ -55,7 +58,7 @@
           '<div class="wd-rule" aria-hidden="true" data-sfx="grow" data-reveal style="--rd:.5s"><i></i><img src="' + BASE + 'shell_s.webp" alt="" width="126" height="135" loading="lazy"><i></i></div>' +
           '<p class="wd-lead" data-sfx="slide-l">' + words('Dress the Part, Celebrate in Style') + '</p>' +
         '</header>' +
-        '<div class="wd-tabs" role="tablist" aria-label="Choose an event" data-reveal style="--rd:.9s">' + tabs + '</div>' +
+        '<div class="wd-tabs' + (many ? ' wd-many' : '') + '" role="tablist" aria-label="Choose an event" data-reveal style="--rd:.9s' + (many ? ';--wd-n:' + EVENTS.length : '') + '">' + tabs + '</div>' +
         '<div class="wd-body"><p class="wd-hint" id="wd-hint">Tap a celebration to see its dress code</p><div class="wd-panels">' + panels + '</div></div>' +
       '</div>';
   }
@@ -90,7 +93,7 @@
       el.classList.add('wd-ready');
       loadLayer(0).then(function(){
         var idle = window.requestIdleCallback || function(f){ return setTimeout(f, 250); };
-        idle(function(){ loadLayer(1); loadLayer(2); loadLayer(3); });
+        idle(function(){ for (var k = 1; k < layers.length; k++) loadLayer(k); });
       });
     }
 

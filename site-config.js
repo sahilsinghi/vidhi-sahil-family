@@ -6,6 +6,14 @@
    to FAMILY_ONLY in tools/pages/variants.conf, so it is left out of main). */
 window.SITE = {
   variant: 'family',
+  /* Wardrobe tabs shown before Bhaat, in date order. Art: sections/wardrobe/assets/{ic,pp,ward,sw}_<id>.webp
+     (also in FAMILY_ONLY). Words are the client's, letter for letter; a newline in `tab` breaks the shell label. */
+  extraWardrobe: [
+    { id: 'lunch', tab: 'Welcome\nLunch', h: 'Viva La Fiesta', sub: 'Coastal Chic', long: true,
+      lines: ['Keep it fresh, breezy and effortlessly elegant.', 'Think soft pastels and relaxed resort wear.'],
+      pal: ['pale blue', 'mint green', 'peach', 'pink', 'yellow'],
+      alt: 'Welcome Lunch outfits, two couples on the beach: a woman in a cream draped top with cream trousers, sunglasses and a cream handbag beside a man in a pale pink blazer with a white shirt and beige trousers; a man in a white shirt and white trousers beside a woman in a sage green one-shoulder embroidered saree.' }
+  ],
   extraEvents: [
     { id: 'lunch', mon: 'JAN', day: '26', dow: 'TUE', title: 'Viva La Fiesta',   /* the Welcome Lunch */
       tag: 'A cheerful afternoon of good food, lively music & happy beginnings',

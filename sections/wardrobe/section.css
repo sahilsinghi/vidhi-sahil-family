@@ -48,6 +48,13 @@
 #wardrobe .wd-tab[aria-selected="true"] .wd-arc{transform:none;opacity:1;transition:transform .55s cubic-bezier(.22,.61,.36,1) .08s,opacity .2s ease .08s}
 #wardrobe .wd-tab:focus-visible{outline:3px solid var(--indigo);outline-offset:1px}
 
+/* more than four tabs (a site variant): still one row, using nearly the whole width */
+#wardrobe .wd-tabs.wd-many{width:calc(1040 * var(--u));grid-template-columns:repeat(var(--wd-n),minmax(0,1fr));gap:0 calc(8 * var(--u))}
+#wardrobe .wd-many .wd-lab{font-size:min(max(.58rem,calc(24 * var(--u))),12.5cqw)}
+/* a two-line tab name: icon and words sit a little higher so the second line clears the shell's scalloped foot */
+#wardrobe .wd-two .wd-ic{top:12.5%;height:33%}
+#wardrobe .wd-two .wd-lab{top:48.5%;line-height:1.2}
+
 /* ---------- body: shared painted backdrop + panels ---------- */
 #wardrobe .wd-body{position:relative;width:100%;margin-top:calc(-2 * var(--u))}
 #wardrobe .wd-panels{position:relative;display:grid;touch-action:pan-y;-webkit-user-select:none;user-select:none}
