@@ -7,7 +7,7 @@
 
   // a site variant may add tabs in front (window.SITE, see site-config.js); the main site adds none
   var EVENTS = ((window.SITE && window.SITE.extraWardrobe) || []).concat([
-    { id:'bhaat', tab:'Bhaat', h:'Bhaat', sub:'A Royal Rajasthani Affair',
+    { id:'bhaat', tab:'Bhaat', h:'Gulaabi Chowk', sub:'A Royal Rajasthani Affair', long:true,
       lines:['Think vibrant Rajasthani hues, mirror work','and all things traditionally festive.'],
       pal:['pink','gold','orange','magenta','teal'],
       alt:'Bhaat outfits, two couples on the beach: a woman in an emerald green embroidered lehenga with a sheer dupatta and a silver potli bag beside a man in a yellow kurta with cream trousers; a woman in a dusty pink saree holding a small brass thali beside a man in a pink sherwani with cream trousers.' },
@@ -15,11 +15,11 @@
       lines:['A little sparkle, a little rhythm \u2014','dress to dance the night away.'],
       pal:['plum','purple','lilac','dusty pink','charcoal'],   /* data-todo sangeet-palette: blueprint says "pink, red"; the art shows these five */
       alt:'Sangeet outfits, two couples on the beach: a man in a black tuxedo with a bow tie beside a woman in a bronze sequinned saree gown; a woman in a red sequinned gown holding a cocktail beside a man in a navy embroidered sherwani.' },
-    { id:'haldi', tab:'Haldi', h:'Haldi', sub:'A Sun-Kissed Beach Celebration',
+    { id:'haldi', tab:'Haldi', h:'Sun-Kissed in Amalfi', sub:'A Sun-Kissed Beach Celebration', xlong:true,
       lines:['Keep it light, breezy & carefree. Think sunny','yellows, soft blues and easy morning pastels.'],
       pal:['yellow','cream','pale blue','mint','ivory'],
       alt:'Haldi outfits, two couples on the beach: a woman in a sage green embroidered sheer kurta set with sunglasses and a cream handbag beside a man in a light blue kurta with cream trousers holding a brass bowl of haldi; a woman in a yellow embroidered sharara with a dupatta and a gold potli beside a man in an orange kurta with cream trousers sprinkling pink rose petals from a brass bowl.' },
-    { id:'wedding', tab:'Wedding', h:'Wedding', sub:'A Timeless Tradition', tight:true,
+    { id:'wedding', tab:'Wedding', h:'Amrit Milan', sub:'A Timeless Tradition', tight:true,
       lines:['Celebrate in timeless elegance.','Think ivory, soft pastels and traditional finery.'],
       pal:['ivory','gold','blush','sage','powder blue'],
       alt:'Wedding outfits, two couples on the beach: a woman in a gold sequinned saree beside a man in a pale mint embroidered jacket with white trousers; a woman in an ivory beaded gown with an emerald necklace beside a man in a cream embroidered bandhgala.' }
