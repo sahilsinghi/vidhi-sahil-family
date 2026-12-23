@@ -44,7 +44,7 @@
       var txt = e.lines.map(function(l){ return e.lines.length > 1 ? '<span>' + words(l) + '</span>' : words(l); }).join('');
       var sw = e.pal.map(function(){ return '<b></b>'; }).join('');
       return '<div class="wd-panel' + (on ? ' is-on' : '') + '" role="tabpanel" id="wd-panel-' + e.id + '" aria-labelledby="wd-tab-' + e.id + '" data-i="' + i + '"' + (on ? '' : ' inert') + '>' +
-        '<div class="wd-copy"><h3 class="wd-h' + (e.tight ? ' tight' : '') + (e.long ? ' long' : '') + '"><i aria-hidden="true"></i><span>' + words(e.h) + '</span><i aria-hidden="true"></i></h3>' +
+        '<div class="wd-copy"><h3 class="wd-h' + (e.tight ? ' tight' : '') + (e.long ? ' long' : '') + (e.xlong ? ' xlong' : '') + '"><i aria-hidden="true"></i><span>' + words(e.h) + '</span><i aria-hidden="true"></i></h3>' +
         '<p class="wd-kick">' + words(e.sub) + '</p>' +
         '<p class="wd-txt"' + (e.todo ? ' data-todo="' + e.todo + '"' : '') + '>' + txt + '</p>' +
         '<div class="wd-sw" role="img" aria-label="Colour palette: ' + esc(e.pal.join(', ')) + '" style="--sw:url(' + BASE + 'sw_' + e.id + '.webp)">' + sw + '</div></div>' +
@@ -58,7 +58,7 @@
           '<div class="wd-rule" aria-hidden="true" data-sfx="grow" data-reveal style="--rd:.5s"><i></i><img src="' + BASE + 'shell_s.webp" alt="" width="126" height="135" loading="lazy"><i></i></div>' +
           '<p class="wd-lead" data-sfx="slide-l">' + words('Dress the Part, Celebrate in Style') + '</p>' +
         '</header>' +
-        '<div class="wd-tabs' + (many ? ' wd-many' : '') + '" role="tablist" aria-label="Choose an event" data-reveal style="--rd:.9s' + (many ? ';--wd-n:' + EVENTS.length : '') + '">' + tabs + '</div>' +
+        '<div class="wd-tabs' + (many ? ' wd-many' : '') + '" role="tablist" aria-label="Choose an event" data-reveal style="--rd:.9s">' + tabs + '</div>' +
         '<div class="wd-body"><p class="wd-hint" id="wd-hint">Tap a celebration to see its dress code</p><div class="wd-panels">' + panels + '</div></div>' +
       '</div>';
   }

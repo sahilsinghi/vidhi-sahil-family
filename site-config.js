@@ -12,7 +12,11 @@ window.SITE = {
     { id: 'lunch', tab: 'Welcome\nLunch', h: 'Viva La Fiesta', sub: 'Coastal Chic', long: true,
       lines: ['Keep it fresh, breezy and effortlessly elegant.', 'Think soft pastels and relaxed resort wear.'],
       pal: ['pale blue', 'mint green', 'peach', 'pink', 'yellow'],
-      alt: 'Welcome Lunch outfits, two couples on the beach: a woman in a cream draped top with cream trousers, sunglasses and a cream handbag beside a man in a pale pink blazer with a white shirt and beige trousers; a man in a white shirt and white trousers beside a woman in a sage green one-shoulder embroidered saree.' }
+      alt: 'Welcome Lunch outfits, two couples on the beach: a woman in a cream draped top with cream trousers, sunglasses and a cream handbag beside a man in a pale pink blazer with a white shirt and beige trousers; a man in a white shirt and white trousers beside a woman in a sage green one-shoulder embroidered saree.' },
+    { id: 'casino', tab: 'Casino\nNight', h: 'Mignight in monte carlo', sub: 'The Royal Flush', xlong: true,   /* spelled as in the design */
+      lines: ['Dress sharp, play bold and bring on the glamour.', 'Think black, white and a touch of sparkle.'],
+      pal: ['black', 'grey', 'champagne', 'white', 'burgundy'],
+      alt: 'Casino Night outfits, two couples on the beach: a woman in a black gown with silver stripes and a silver handbag beside a man in a black double-breasted suit holding a glass of champagne; a woman in a burgundy velvet jumpsuit beside a man in a black velvet blazer and a burgundy shirt.' }
   ],
   extraEvents: [
     { id: 'lunch', mon: 'JAN', day: '26', dow: 'TUE', title: 'Viva La Fiesta',   /* the Welcome Lunch */
